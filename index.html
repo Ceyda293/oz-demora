@@ -417,18 +417,22 @@
         const anaMenu = document.getElementById('anaMenu');
         const menuIkon = menuToggle.querySelector('i');
 
+        function menuyuKapat() {
+            anaMenu.classList.remove('aktif');
+            menuIkon.classList.add('fa-bars');
+            menuIkon.classList.remove('fa-xmark');
+            document.body.style.overflow = '';
+        }
+
         menuToggle.addEventListener('click', () => {
             anaMenu.classList.toggle('aktif');
             menuIkon.classList.toggle('fa-bars');
             menuIkon.classList.toggle('fa-xmark');
+            document.body.style.overflow = anaMenu.classList.contains('aktif') ? 'hidden' : '';
         });
 
         document.querySelectorAll('#anaMenu a').forEach(link => {
-            link.addEventListener('click', () => {
-                anaMenu.classList.remove('aktif');
-                menuIkon.classList.add('fa-bars');
-                menuIkon.classList.remove('fa-xmark');
-            });
+            link.addEventListener('click', menuyuKapat);
         });
     </script>
 </body>
