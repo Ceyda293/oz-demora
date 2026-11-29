@@ -21,7 +21,7 @@
                 </div>
             </a>
 
-            <nav>
+            <nav id="anaMenu">
                 <ul class="nav-links">
                     <li><a href="#anasayfa">Ana Sayfa</a></li>
                     <li><a href="#hizmetler">Hizmetler</a></li>
@@ -31,9 +31,14 @@
                 </ul>
             </nav>
 
-            <a href="https://wa.me/905523612900" target="_blank" class="nav-cta">
-                <i class="fa-brands fa-whatsapp"></i> Teklif Al
-            </a>
+            <div class="nav-sag">
+                <a href="https://wa.me/905523612900" target="_blank" class="nav-cta">
+                    <i class="fa-brands fa-whatsapp"></i> Teklif Al
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menüyü Aç">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -118,7 +123,7 @@
                 <!-- Kart 2 -->
                 <div class="hizmet-kart">
                     <div class="kart-gorsel">
-                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="Alçı Boya Badana">
+                        <img src="https://images.pexels.com/photos/7218525/pexels-photo-7218525.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Alçı Boya Badana">
                         <span class="kart-etiket">Yenileme</span>
                     </div>
                     <div class="kart-icerik">
@@ -145,11 +150,11 @@
                     </div>
                 </div>
 
-                <!-- Kart 4 (Dijital Vurgu) -->
-                <div class="hizmet-kart dijital-kart">
+                <!-- Kart 4 -->
+                <div class="hizmet-kart">
                     <div class="kart-gorsel">
                         <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Profesyonel Web Sitesi Tasarımı">
-                        <span class="kart-etiket altin-etiket">Dijital Çözümler</span>
+                        <span class="kart-etiket">Dijital Çözümler</span>
                     </div>
                     <div class="kart-icerik">
                         <h3>Profesyonel Web Tasarımı</h3>
@@ -406,3 +411,25 @@
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const anaMenu = document.getElementById('anaMenu');
+        const menuIkon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            anaMenu.classList.toggle('aktif');
+            menuIkon.classList.toggle('fa-bars');
+            menuIkon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('#anaMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                anaMenu.classList.remove('aktif');
+                menuIkon.classList.add('fa-bars');
+                menuIkon.classList.remove('fa-xmark');
+            });
+        });
+    </script>
+</body>
+</html>
